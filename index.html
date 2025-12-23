@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HBD NAMA</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+</head>
+<body
+style="
+background-image: url(https://i.pinimg.com/736x/7a/5b/88/7a5b881f6251bff268233b525c41103b.jpg);
+background-size: cover;
+background-position: center;
+"
+class="flex justify-center items-center h-screen">
+
+
+<audio id="bgMusic" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+
+<button onclick="toggleMusic()"
+class="fixed top-4 right-4 bg-purple-500 text-white px-3 py-1 rounded-full shadow">
+🔊
+</button>
+
+<div id="kartu"
+class="bg-white px-8 py-6 rounded-xl shadow-xl w-80 text-center animate__animated animate__fadeIn">
+
+<h1 class="text-3xl font-bold mb-3">Happy Birthday</h1>
+<h2 class="text-purple-500 font-semibold mb-4">NAMA 💜</h2>
+
+<button onclick="slide1()" class="bg-purple-400 text-white w-full py-2 rounded">
+Klik di sini
+</button>
+
+</div>
+
+<script>
+const kartu = document.getElementById("kartu");
+const music = document.getElementById("bgMusic");
+let nilaiBahagia = 50;
+let musicOn = false;
+
+
+function toggleMusic(){
+  if(!musicOn){
+    music.play();
+    musicOn = true;
+  } else {
+    music.pause();
+    musicOn = false;
+  }
+}
+
+
+function slide1(){
+music.play();
+musicOn = true;
+
+kartu.innerHTML = `
+<img src="naila.jpg.jpeg"
+class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-purple-400">
+
+<h1 id="text1" class="font-semibold"></h1>
+
+<button id="btnNext1" class="hidden mt-4 bg-purple-400 text-white w-full py-2 rounded"
+onclick="slide2()">
+Klik di sini lagi
+</button>
+`;
+
+typeText(
+"Selamat ulang tahun, NAMA 💜\nSemoga hari ini penuh senyum dan hal baik.",
+"text1",
+40,
+()=> document.getElementById("btnNext1").classList.remove("hidden")
+);
+}
+
+
+function slide2(){
+kartu.innerHTML = `
+<h2 class="font-semibold mb-3">Seberapa bahagia kamu hari ini?</h2>
+
+<div id="emoji" class="text-5xl mb-2">😐</div>
+
+<input type="range" min="1" max="100" value="50"
+class="w-full"
+oninput="ubahEmoji(this.value)">
+
+<p class="mt-2">Nilai: <span id="nilai">50</span></p>
+
+<button id="btnNext2" class="hidden mt-4 bg-purple-400 text-white w-full py-2 rounded"
+onclick="slide3()">
+Lanjut
+</button>
+`;
+}
+
+
+function ubahEmoji(val){
+nilaiBahagia = val;
+document.getElementById("nilai").innerText = val;
+
+let emoji = "😐";
+if(val <= 40) emoji = "😢";
+else if(val >= 70) emoji = "😊";
+
+document.getElementById("emoji").innerText = emoji;
+document.getElementById("btnNext2").classList.remove("hidden");
+}
+
+function slide3(){
+let pesan = nilaiBahagia <= 50
+? "Kalau hari ini terasa berat,\nsemoga kamu tahu kamu tidak sendiri 🤍\nKamu kuat dan berharga."
+: "Terima kasih sudah bahagia hari ini 💜\nSemoga bahagia itu terus menemanimu.";
+
+kartu.innerHTML = `
+<h1 id="text3" class="font-semibold"></h1>
+
+<button id="btnNext3" class="hidden mt-4 bg-purple-400 text-white w-full py-2 rounded"
+onclick="slide4()">
+Lanjut
+</button>
+`;
+
+typeText(pesan,"text3",40,
+()=> document.getElementById("btnNext3").classList.remove("hidden"));
+}
+
+function slide4(){
+kartu.innerHTML = `
+<h1 id="text4" class="font-semibold"></h1>
+
+<button id="btnClose" class="hidden mt-4 bg-purple-400 text-white w-full py-2 rounded"
+onclick="location.reload()">
+Tutup
+</button>
+`;
+
+typeText(
+"Maaf ya,\naku Jika liburan ini sikapku ke kamu berubah\nMungkin iya aku denger cerita dari orang yang mungkin nggak lengkap sesuai kamu ceritain,\ntapi aku cuma mau berbenah diri aja mungkin aku aja yang salah karena terlalu exited aku harap kita masih bisa berteman kayak dulu aja.",
+"text4",
+40,
+()=> document.getElementById("btnClose").classList.remove("hidden")
+);
+}
+
+function typeText(text,id,speed,callback){
+let i=0;
+let el=document.getElementById(id);
+el.innerHTML="";
+let typing=setInterval(()=>{
+if(i<text.length){
+el.innerHTML += text[i]=="\n"?"<br>":text[i];
+i++;
+}else{
+clearInterval(typing);
+if(callback) callback();
+}
+},speed);
+}
+</script>
+
+</body>
+</html>
